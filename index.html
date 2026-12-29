@@ -187,7 +187,7 @@ const PROJECT='qzprmhqwosxtbpesmkho';
    and the AI helper runs on their Claude. The public site keeps this false. */
 const TRIAL=/*TRIAL*/false;
 /* Cloudflare Turnstile site key (public). Empty = no human check. Must match Supabase Auth > Attack Protection. */
-const TURNSTILE_SITE_KEY='';
+const TURNSTILE_SITE_KEY='0x4AAAAAAHHZs6wd4nS7JgFD';
 
 const CATS=[{k:"動漫",c:'#e8457f'},{k:"電影影集",c:'#1886d8'},{k:"音樂",c:'#8a4fd6'},{k:"遊戲",c:'#1e9e60'},{k:"美食",c:'#f08a00'},{k:"動物",c:'#c79a00'},{k:"追星",c:'#ff4f8b'},{k:"生活",c:'#2448d8'}];
 const REASONS=[{k:'最好笑',c:'#e0a100'},{k:'最暖',c:'#ff4f8b'},{k:'最有道理',c:'#1886d8'},{k:'最意外',c:'#8a4fd6'}];
@@ -598,7 +598,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
 function rules(){
-  sheet(`<h4>使用規則</h4><ul class="rules"><li>只給滿 18 歲的人使用。</li><li>不要人身攻擊、歧視、騷擾，也不要色情內容。</li><li>勾了「請講實話」的題目可以直說，但只能講問題和想法，不能罵人本身。</li><li>不要留電話、地址、IG、Line 等聯絡方式，也不要約見面。</li><li>如果真人回答不到 2 則，AI 小幫手會幫你補到 2 則，可能要等幾個小時。每則都會標明是 AI，真人回答永遠排在前面。</li><li>為了擋洗版，剛來的路人頭 6 小時只能丟 2 顆扭蛋、回答 5 題；之後每天最多丟 5 顆、回答 30 題。</li><li>違反規則的內容會被隱藏，多次違規的帳號會被停權。</li></ul><h4>隱私</h4><ul class="rules"><li>不用 email、不用名字。我們只存你的暱稱、顏色圖案、興趣，以及你寫的問題和回答。</li><li>你的回答只有發問的人看得到；每日一題的回答，只有你勾選同意的，隔天才可能被選成匿名精選公開，不會顯示暱稱。</li><li>為了擋掉違規內容，問題和回答會先經過自動檢查。AI 小幫手補回答時，AI 會讀那一題的問題。</li><li>想清掉資料，可以在「我」裡面變成新的路人。</li>${TURNSTILE_SITE_KEY?'<li>為了擋機器人，第一次進來時會經過 Cloudflare 的人機驗證。</li>':''}</ul>${TRIAL?'':'<p><a href="./privacy.html" style="color:var(--acc)">完整的使用規則與隱私說明</a></p>'}<div class="foot"><button class="btn" data-a="close">知道了</button></div>`);
+  sheet(`<h4>使用規則</h4><ul class="rules"><li>只給滿 18 歲的人使用。</li><li>不要人身攻擊、歧視、騷擾，也不要色情內容。</li><li>勾了「請講實話」的題目可以直說，但只能講問題和想法，不能罵人本身。</li><li>不要留電話、地址、IG、Line 等聯絡方式，也不要約見面。</li><li>如果真人回答不到 2 則，AI 小幫手會幫你補到 2 則，可能要等幾個小時。每則都會標明是 AI，真人回答永遠排在前面。</li><li>為了擋洗版，剛來的路人頭 6 小時只能丟 2 顆扭蛋、回答 5 題；之後每天最多丟 5 顆、回答 30 題。</li><li>違反規則的內容會被隱藏，多次違規的帳號會被停權。</li></ul><h4>隱私</h4><ul class="rules"><li>不用 email、不用名字。我們只存你的暱稱、顏色圖案、興趣，以及你寫的問題和回答。</li><li>你的回答只有發問的人看得到；每日一題的回答，只有你勾選同意的，隔天才可能被選成匿名精選公開，不會顯示暱稱。</li><li>為了擋掉違規內容，問題和回答會先經過自動檢查。AI 小幫手補回答時，AI 會讀那一題的問題。</li><li>想清掉資料，可以在「我」裡面變成新的路人。</li>${TURNSTILE_SITE_KEY&&!TRIAL?'<li>為了擋機器人，第一次進來時會經過 Cloudflare 的人機驗證。</li>':''}</ul>${TRIAL?'':'<p><a href="./privacy.html" style="color:var(--acc)">完整的使用規則與隱私說明</a></p>'}<div class="foot"><button class="btn" data-a="close">知道了</button></div>`);
 }
 boot();
 }
