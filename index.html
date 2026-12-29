@@ -467,7 +467,7 @@ async function signIn(){
   if(TRIAL){await trialCall('enter');return}
   const captchaToken=TURNSTILE_SITE_KEY?await humanCheck():undefined;
   const {error}=await sb.auth.signInAnonymously(captchaToken?{options:{captchaToken}}:undefined);
-  if(error)throw new Error(/anonymous/i.test(error.message)?'網站還沒打開匿名登入，請稍後再試':error.message);
+  if(error)throw new Error(/captcha/i.test(error.message)?'人機驗證沒有通過，請重新整理再試一次':/anonymous/i.test(error.message)?'網站還沒打開匿名登入，請稍後再試':error.message);
 }
 
 /* ---------- AI helper in the trial page (runs on the owner's Claude) ---------- */
